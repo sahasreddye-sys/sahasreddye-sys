@@ -15,6 +15,7 @@
    <![endif]-->
 </head>
 <body>
+   <a class="skip" href="#main">Skip to the projects</a>
    <div class="wrapper">
       <header>
          <h1><a href="{{ "/" | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
@@ -32,7 +33,7 @@
             </ul>
          </nav>
       </header>
-      <section>
+      <section id="main" role="main" tabindex="-1">
          {{ content }}
       </section>
    </div>

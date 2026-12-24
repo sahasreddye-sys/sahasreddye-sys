@@ -78,6 +78,17 @@ a:hover, a:focus-visible {
   font-weight: inherit;
   text-decoration-color: currentColor;
 }
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  padding: 10px 14px;
+  background: var(--panel);
+  transform: translateY(-110%);
+}
+.skip:focus { transform: none; z-index: 1; }
+#main:focus { outline: none; }
+
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
@@ -133,12 +144,11 @@ header > p {
   font-weight: 500;
   text-decoration: none;
   border-top: 1px solid var(--rule);
-  transition: color 160ms var(--ease-out), padding-left 220ms var(--ease-out);
+  transition: color 160ms var(--ease-out);
 }
 .site-nav li:last-child a { border-bottom: 1px solid var(--rule); }
 .site-nav a:hover, .site-nav a:focus-visible {
   color: var(--link);
-  padding-left: 6px;
   font-weight: 500;
 }
 .site-nav a[aria-current="page"] {
@@ -182,11 +192,13 @@ header > p {
   aspect-ratio: 4 / 3;
   object-fit: contain;
   background: var(--panel);
-  transition: transform 500ms var(--ease-out);
+  transition: transform 260ms var(--ease-out);
 }
 /* app screenshots are tall: show the top of the screen instead of shrinking it */
 .project .thumb img[src*="-app-"] { object-fit: cover; object-position: top left; }
-.project .thumb:hover img { transform: scale(1.025); }
+@media (hover: hover) and (pointer: fine) {
+  .project .thumb:hover img { transform: scale(1.025); }
+}
 .project h3 { margin: 0 0 10px; }
 .project p { margin-bottom: 12px; }
 .project .facts {
