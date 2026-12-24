@@ -31,10 +31,10 @@
 
   var tray = document.querySelector('.tray');
   tray.innerHTML = Object.keys(art).map(function (k) {
-    return '<button type="button" data-k="' + k + '" aria-label="' + names[k] + '" title="' + names[k] + '"><svg viewBox="-38 -72 76 76" aria-hidden="true">' + art[k] + '</svg></button>';
+    return '<button type="button" data-k="' + k + '" aria-pressed="false"><svg viewBox="-38 -72 76 76" aria-hidden="true">' + art[k] + '</svg><span>' + names[k] + '</span></button>';
   }).join('');
 
-  var pieces = $('pieces'), live, pos, walking = null, queue = [], touched = false;
+  var pieces = $('pieces'), live, pos, walking = null, queue = [], touched = false, chosen = null;
   function group(cls, inner) { var g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); g.innerHTML = inner; pieces.appendChild(g); return g; }
   var king = group('king', '<ellipse class="shadow" rx="33" ry="14" cx="4" cy="3"/><g class="body"><g transform="scale(.31) translate(-256 -420)"><use href="#king"/></g></g>');
   var body = king.querySelector('.body');
@@ -45,6 +45,7 @@
   function put(g, c, r) { g.setAttribute('transform', 'translate(' + X(c, r) + ' ' + Y(c, r) + ')'); g._d = c + r + (g === king ? 0.1 : 0); }
   function note(k) {
     document.querySelectorAll('[data-note]').forEach(function (n) { n.classList.toggle('on', n.dataset.note === k); });
+    tray.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
   }
   function dots() {
     var h = '';
@@ -65,8 +66,7 @@
 
   function reset() {
     Object.keys(live || {}).forEach(function (k) { live[k].remove(); });
-    live = {}; pos = start.slice(); queue = []; walking = null;
-    tray.querySelectorAll('button').forEach(function (b) { b.classList.remove('got'); });
+    live = {}; pos = start.slice(); queue = []; walking = null; chosen = null;
     Object.keys(setup).forEach(function (k, i) {
       var g = live[k] = group('piece', '<ellipse class="shadow" rx="27" ry="11" cx="3" cy="2"/><g class="body">' + art[k] + '</g>');
       g.dataset.k = k; put(g, setup[k][0], setup[k][1]);
@@ -92,9 +92,8 @@
     var g = live[k]; delete live[k];
     var b = g.querySelector('.body'); g.querySelector('.shadow').remove();
     tween(420, function (p) { b.setAttribute('transform', 'translate(0 ' + (-150 * p) + ') scale(' + (1 + 0.3 * p) + ')'); b.style.opacity = 1 - p * p; }, function () { g.remove(); });
-    tray.querySelector('[data-k=' + k + ']').classList.add('got');
-    note(k);
-    if (!Object.keys(live).length) setTimeout(function () { if (!Object.keys(live).length) { note('done'); spin(); } }, 2600);
+    if (!chosen) note(k);
+    if (!Object.keys(live).length && !chosen) setTimeout(function () { if (!Object.keys(live).length) { note('done'); spin(); } }, 2600);
   }
   function spin() {
     tween(900, function (p) {
@@ -123,24 +122,26 @@
     });
   }
   function go(c, r) { touched = true; queue = [[c, r]]; walk(); }
+  // a tapped topic opens straight away, without waiting for the king to get there
+  function open(k) { chosen = k; note(k); if (live[k]) go(setup[k][0], setup[k][1]); }
 
   $('board').addEventListener('click', function (e) {
     var t = e.target.closest('.t'), p = e.target.closest('.piece');
-    if (t) go(+t.dataset.c, +t.dataset.r);
-    else if (p && setup[p.dataset.k]) go(setup[p.dataset.k][0], setup[p.dataset.k][1]);
+    if (t) { chosen = null; go(+t.dataset.c, +t.dataset.r); }
+    else if (p) open(p.dataset.k);
   });
   $('board').addEventListener('keydown', function (e) {
     // on screen the board is turned 45 degrees, so "up" is one square up and one across
     var d = { ArrowUp: [-1, -1], ArrowDown: [1, 1], ArrowLeft: [-1, 1], ArrowRight: [1, -1] }[e.key];
     if (!d) return;
     e.preventDefault(); if (walking) return;
+    chosen = null;
     var c = Math.min(N - 1, Math.max(0, pos[0] + d[0])), r = Math.min(N - 1, Math.max(0, pos[1] + d[1]));
     if (c !== pos[0] || r !== pos[1]) go(c, r);
   });
   tray.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var k = b.dataset.k;
-    if (live[k]) go(setup[k][0], setup[k][1]); else note(k);
+    open(b.dataset.k);
   });
   $('reset').addEventListener('click', function () { reset(); $('board').focus({ preventScroll: true }); });
 

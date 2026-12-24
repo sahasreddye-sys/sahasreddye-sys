@@ -5,18 +5,18 @@ body: home
 <section class="hero">
   <div class="intro">
     <h1>Hi, I'm Sahas.</h1>
-    <p>My logo is a chess king, so here he is. Walk him around the board to see what I've been building.</p>
+    <p>I build data science projects and write up what worked and what didn't.</p>
+    <div class="tray" role="group" aria-label="Topics"></div>
     <div class="notes" aria-live="polite">
-      <div data-note="start"><h2>Your move</h2><p>Click a square, or choose one of the pieces.</p></div>
+      <div data-note="start"><h2>Tap a topic to read about it</h2></div>
       <div data-note="ipl"><h2>IPL cricket</h2><p>Six models tried to pick match winners. Most of them did no better than a coin flip.</p><a href="#cricket">Face an over</a></div>
       <div data-note="fraud"><h2>Card fraud</h2><p>492 frauds, hiding in 284,807 transactions.</p><a href="#fraud">Try to spot one</a></div>
       <div data-note="weather"><h2>Weather</h2><p>A model that trains itself in your browser, then predicts tomorrow's temperature.</p><a href="#weather">Pick a forecast</a></div>
       <div data-note="homes"><h2>Home values</h2><p>About 80,000 homes, estimated from county tax records.</p><a href="#homes">Turn the lights on</a></div>
       <div data-note="tools"><h2>Tools</h2><p>Python, pandas, scikit-learn and LightGBM for the models. JavaScript for the web apps.</p><a href="{{ '/projects/' | relative_url }}">See the projects</a></div>
       <div data-note="misses"><h2>What didn't work</h2><p>I write that down too. One fraud detector scored 0.038, which is nearly nothing.</p><a href="{{ '/projects/fraud-detection' | relative_url }}">Read that write-up</a></div>
-      <div data-note="done"><h2>You cleared the board</h2><p>Every piece has something to play with further down, or a write-up to read.</p><button type="button" id="reset">Set the pieces up again</button></div>
+      <div data-note="done"><h2>That's all six</h2><p>Every piece has something to play with further down, or a write-up to read.</p><button type="button" id="reset">Reset the board</button></div>
     </div>
-    <div class="tray" role="group" aria-label="Pieces on the board"></div>
   </div>
   <div class="board">
     <svg id="board" viewBox="-335 -84 670 484" tabindex="0" role="group" aria-label="Chessboard. Use the arrow keys to move the king.">
