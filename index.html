@@ -1,0 +1,73 @@
+---
+layout: default
+body: home
+---
+<section class="hero">
+  <div class="intro">
+    <h1>Hi, I'm Sahas.</h1>
+    <p>My logo is a chess king, so here he is. Walk him around the board to see what I've been building.</p>
+    <div class="notes" aria-live="polite">
+      <div data-note="start"><h2>Your move</h2><p>Click a square, or choose one of the pieces.</p></div>
+      <div data-note="ipl"><h2>IPL cricket</h2><p>Six models tried to pick match winners. Most of them did no better than a coin flip.</p><a href="#cricket">Face an over</a></div>
+      <div data-note="fraud"><h2>Card fraud</h2><p>492 frauds, hiding in 284,807 transactions.</p><a href="#fraud">Try to spot one</a></div>
+      <div data-note="weather"><h2>Weather</h2><p>A model that trains itself in your browser, then predicts tomorrow's temperature.</p><a href="#weather">Pick a forecast</a></div>
+      <div data-note="homes"><h2>Home values</h2><p>About 80,000 homes, estimated from county tax records.</p><a href="#homes">Turn the lights on</a></div>
+      <div data-note="tools"><h2>Tools</h2><p>Python, pandas, scikit-learn and LightGBM for the models. JavaScript for the web apps.</p><a href="{{ '/projects/' | relative_url }}">See the projects</a></div>
+      <div data-note="misses"><h2>What didn't work</h2><p>I write that down too. One fraud detector scored 0.038, which is nearly nothing.</p><a href="{{ '/projects/fraud-detection' | relative_url }}">Read that write-up</a></div>
+      <div data-note="done"><h2>You cleared the board</h2><p>Every piece has something to play with further down, or a write-up to read.</p><button type="button" id="reset">Set the pieces up again</button></div>
+    </div>
+    <div class="tray" role="group" aria-label="Pieces on the board"></div>
+  </div>
+  <div class="board">
+    <svg id="board" viewBox="-335 -84 670 484" tabindex="0" role="group" aria-label="Chessboard. Use the arrow keys to move the king.">
+      <g id="tiles"></g><g id="dots"></g><g id="pieces"></g>
+      <defs><g id="king">{% include king.svg %}</g></defs>
+    </svg>
+  </div>
+</section>
+
+<section class="cricket" id="cricket">
+  <div class="words">
+    <h2>Face an over</h2>
+    <p>My IPL predictor is built on ball-by-ball data from 1,241 matches. Here are six more balls. Swing as each one reaches the bat: the closer your timing, the further it goes.</p>
+    <a href="{{ '/projects/ipl-match-predictor' | relative_url }}">Read about the IPL predictor</a>
+  </div>
+  <svg id="pitch" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="scoring">
+    <button type="button" id="play" class="big">Bowl</button>
+    <ol id="over" aria-label="This over"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    <p id="score" aria-live="polite">0 runs</p>
+  </div>
+</section>
+
+<section class="fraud" id="fraud">
+  <div class="words">
+    <h2>Spot the fraud</h2>
+    <p>There are 579 cards here and one is a fake. That's about how rare fraud was in the data I used. The fake has its stripe on the wrong side.</p>
+    <p id="verdict" aria-live="polite">Click the one you suspect.</p>
+    <p class="row"><button type="button" id="deal" class="big">Show me</button>
+    <a href="{{ '/projects/fraud-detection' | relative_url }}">Read about the fraud model</a></p>
+  </div>
+  <canvas id="cards" role="img" aria-label="A grid of 579 small bank cards, one with its stripe on the wrong side"></canvas>
+</section>
+
+<section class="weather" id="weather">
+  <svg id="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="words">
+    <h2>Tomorrow, give or take</h2>
+    <p>In my notebook tests, the weather model missed by 3.3°F on average. Pick a forecast to see what that means.</p>
+    <label for="temp">Forecast <output id="tv">68</output>°F</label>
+    <input type="range" id="temp" min="10" max="105" value="68">
+    <p id="band">An average miss puts the real temperature at 65 or 71.</p>
+    <a href="{{ '/projects/weather-forecast-model' | relative_url }}">Read about the weather model</a>
+  </div>
+</section>
+
+<section class="homes" id="homes">
+  <div class="words">
+    <h2>82 lights in 100 homes</h2>
+    <p>A lit window means my estimate came within 10% of the county's value. The dark ones are the misses.</p>
+    <a href="{{ '/projects/home-value-estimator' | relative_url }}">Read about the home value estimator</a>
+  </div>
+  <svg id="street" role="img" aria-label="100 houses at dusk, 82 of them with their lights on"></svg>
+</section>

@@ -1,0 +1,13 @@
+<ul class="projects {{ include.class }}">
+{% for p in site.data.projects %}
+  <li>
+    <a href="{{ '/projects/' | append: p.slug | relative_url }}">
+      <div class="fig" data-fig="{{ p.figure }}" aria-hidden="true"></div>
+      <h3>{{ p.name }}</h3>
+    </a>
+    <p class="cap">{{ p.caption }}</p>
+    <p class="more">{{ p.text }}</p>
+    <p class="facts">{{ p.facts }}</p>
+  </li>
+{% endfor %}
+</ul>

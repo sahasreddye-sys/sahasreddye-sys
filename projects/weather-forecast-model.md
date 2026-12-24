@@ -1,33 +1,30 @@
 ---
-layout: default
+layout: project
 charts: true
 title: Weather forecast model
 ---
 
-[Projects]({{ '/' | relative_url }})
-{: .back}
-
-## Weather Intelligence: a regression model trained in the browser
+# Weather Intelligence: a regression model trained in the browser
 
 - **Stack:** Python and Plotly for the notebook, scikit-learn for model comparison, vanilla JavaScript for the dashboard.
 - **Links:** [repository](https://github.com/sahasreddye-sys/weather-prediction-model) · [live app](https://sahasreddye-sys.github.io/weather-prediction-model/) · notebook `Weather_Analysis_Model.ipynb`
 {: .meta}
 
-### What it is
+## What it is
 
 A weather dashboard that shows current conditions and forecasts from Open-Meteo, and also predicts tomorrow's mean temperature with a model it trains itself when the page loads. The prediction is shown next to Open-Meteo's own forecast, and an Accuracy tab compares past predictions to what happened.
 
 ![The weather dashboard, Today tab, with the location blurred]({{ '/images/weather-app.png' | relative_url }})
 *The Today tab. My regression's prediction for tomorrow sits next to Open-Meteo's own forecast. The location is blurred.*
 
-### Data
+## Data
 
 Open-Meteo's free historical archive and forecast APIs, with no key. For each city the app downloads about two years of daily history (mean temperature, mean humidity, total precipitation). In the notebook the cleaned modeling table had 724 daily rows covering about two years.
 
 ![Autocorrelation and partial autocorrelation of daily mean temperature]({{ '/images/weather-acf.png' | relative_url }})
 *Autocorrelation stays high for two weeks, but the partial autocorrelation drops after one or two days. Yesterday and the day before carry most of the information, which is why only two lags are used.*
 
-### Problem setup
+## Problem setup
 
 Predict the next day's mean temperature from today's and yesterday's weather. Every row uses only values known at the end of the day before the target.
 
@@ -44,11 +41,11 @@ Nine features:
 ![Correlation of each candidate feature with next-day mean temperature]({{ '/images/weather-correlation.png' | relative_url }})
 *Correlation of each candidate feature with the next day's mean temperature. Today's temperature is by far the strongest, which is why a persistence baseline would be hard to beat.*
 
-### Validation
+## Validation
 
 The split is chronological: the first 80% of days train the model and the most recent 20% test it (579 train days, 145 test days in the notebook). A random split would let the model see days next to its test days and overstate accuracy.
 
-### Model comparison
+## Model comparison
 
 I compared six models in the notebook on the same split.
 
@@ -71,13 +68,13 @@ The strongest coefficients in the notebook were `day_cos` (−4.1) and the degre
 ![Residuals over the test period]({{ '/images/weather-residuals.png' | relative_url }})
 *Residuals (actual minus predicted) over the test period. They are centered on zero. The largest misses cluster in late winter and early spring, when fronts make the next day's temperature harder to guess from today's.*
 
-### Training in the browser
+## Training in the browser
 
 The dashboard trains per city in JavaScript. It solves the normal equations directly, `beta = (XᵀX + λI)⁻¹ Xᵀy`, with λ near zero for the main model (plain least squares) and λ = 3 for a ridge comparison. It then computes MAE, RMSE and R² on the same kind of 80/20 chronological split and shows them next to the prediction.
 
 On a recent check, the in-browser model for one city scored an MAE of about 2.3°F and R² of about 0.64. That is different from the notebook's 3.29°F and 0.83 because the city, the date range and the test window are different. R² in particular depends on how much the temperature varies inside the test window, so it should not be compared across windows.
 
-### Limits
+## Limits
 
 - It only sees the city's own recent weather. There are no pressure maps, fronts or radar, so it is a baseline and not a replacement for a real forecast.
 - I did not compare it against a "tomorrow equals today" baseline in the notebook. That is the first thing I would add.

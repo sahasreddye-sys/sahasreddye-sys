@@ -1,10 +1,7 @@
 title: Sahas Reddy Etikyala
-description: >
-  Data science portfolio. Machine learning and data analysis projects, with the data, methods, results and limits written out.
-
-remote_theme: pages-themes/minimal@v0.2.0
-plugins:
-- jekyll-remote-theme
+description: >-
+  Sahas's data science projects: IPL cricket, home values, weather and card fraud,
+  with something to play with for each one.
 
 exclude:
 - README.md

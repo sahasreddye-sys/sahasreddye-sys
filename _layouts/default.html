@@ -1,46 +1,63 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   {% seo %}
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;650;750&display=swap">
-   <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-   <link rel="stylesheet" href="{{ "/assets/css/portfolio.css?v=" | append: site.github.build_revision | relative_url }}">
-   <!--[if lt IE 9]>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-   <![endif]-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_newlines }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines }}">
+  <meta property="og:image" content="{{ '/assets/img/logo-card.png' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/montserrat.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.github.build_revision }}">
+  <script>
+    // Set before first paint so the page doesn't flash the wrong theme.
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
-   <a class="skip" href="#main">Skip to the projects</a>
-   <div class="wrapper">
-      <header>
-         <h1><a href="{{ "/" | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-         {% if site.logo %}
-         <img src="{{site.logo | relative_url}}" alt="Logo" />
-         {% endif %}
-         <p>{{ site.description | default: site.github.project_tagline }}</p>
-         <nav class="site-nav" aria-label="Projects">
-            <p>Projects</p>
-            <ul>
-               <li><a href="{{ "/projects/home-value-estimator" | relative_url }}"{% if page.url contains "home-value" %} aria-current="page"{% endif %}>Home value estimator</a></li>
-               <li><a href="{{ "/projects/ipl-match-predictor" | relative_url }}"{% if page.url contains "ipl-match" %} aria-current="page"{% endif %}>IPL match predictor</a></li>
-               <li><a href="{{ "/projects/weather-forecast-model" | relative_url }}"{% if page.url contains "weather-forecast" %} aria-current="page"{% endif %}>Weather forecast model</a></li>
-               <li><a href="{{ "/projects/fraud-detection" | relative_url }}"{% if page.url contains "fraud-detection" %} aria-current="page"{% endif %}>Credit card fraud detection</a></li>
-            </ul>
-         </nav>
-      </header>
-      <section id="main" role="main" tabindex="-1">
-         {{ content }}
-      </section>
-   </div>
-   {% if page.charts %}
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-   <script src="{{ "/assets/js/charts.js" | relative_url }}"></script>
-   {% endif %}
-   <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+<body class="{{ page.body | default: 'inner' }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Home">
+      <img class="on-light" src="{{ '/assets/img/logo-light.svg' | relative_url }}" alt="" width="1020" height="428">
+      <img class="on-dark" src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="" width="1020" height="428">
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.body == 'home' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="https://github.com/sahasreddye-sys">GitHub</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M20 5a7 7 0 0 0-4 12.700h-4v4h4c0 5-2 8-5 10v4h9z"/><path class="b" d="M20 5a7 7 0 0 1 4 12.700h4v4h-4c0 5 2 8 5 10v4h-9z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+{{ content }}
+  </main>
+  <footer class="foot">
+    <img src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="Sahas Reddy Etikyala" width="1020" height="428" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="https://github.com/sahasreddye-sys">GitHub</a>
+    </nav>
+  </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% if page.body == 'home' %}
+  <script src="{{ '/assets/js/board.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/cricket.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/fraud.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/weather.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/homes.js' | relative_url }}"></script>
+  {% endif %}
+  {% if page.charts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ '/assets/js/charts.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>

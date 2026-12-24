@@ -1,25 +1,22 @@
 ---
-layout: default
+layout: project
 charts: true
 title: IPL match predictor
 ---
 
-[Projects]({{ '/' | relative_url }})
-{: .back}
-
-## IPL Live Predictor: match outcomes from ball-by-ball data
+# IPL Live Predictor: match outcomes from ball-by-ball data
 
 - **Stack:** Python, pandas, scikit-learn, XGBoost, CatBoost, LightGBM, matplotlib. The dashboard is plain HTML, CSS and JavaScript with Chart.js.
 - **Links:** [repository](https://github.com/sahasreddye-sys/ipl-predictor-2026) · notebook `IPL_Final_Predictor_v2.ipynb` (runs in Colab)
 {: .meta}
 
-### What it is
+## What it is
 
 A notebook that rebuilds everything from public ball-by-ball data each time it runs, trains six classifiers on past IPL matches, and predicts the winner of a match between any two teams. It also simulates the playoffs 50,000 times to get title odds, and exports the results to JSON for a dashboard.
 
 Version 1 used CSVs I had downloaded by hand. Version 2 replaces them with the Cricsheet ball-by-ball archive, so the standings, batting and bowling tables and venue statistics are all recomputed from deliveries.
 
-### Data pipeline
+## Data pipeline
 
 - Cricsheet's IPL archive: 1,241 matches, each as a match-info file plus a ball-by-ball file.
 - 1,146 earlier matches are used for training. The 70 matches played so far in the 2026 season feed the live tables (17,053 deliveries loaded for that season).
@@ -36,7 +33,7 @@ Version 1 used CSVs I had downloaded by hand. Version 2 replaces them with the C
 ![Team strength index]({{ '/images/ipl-team-strength.png' | relative_url }})
 *The 0–10 team strength index from live-season statistics.*
 
-### Features
+## Features
 
 Each past match becomes one row from the point of view of team 1, with 11 features:
 
@@ -49,14 +46,14 @@ Each past match becomes one row from the point of view of team 1, with 11 featur
 | `team1_won_toss`, `toss_chose_bat`, `team1_batted_first` | toss outcome and decision |
 | `team1_encoded`, `team2_encoded` | label-encoded team identity |
 
-### Models
+## Models
 
 Six classifiers on a 972 / 244 train/test split, with 5-fold cross-validation on the training data: logistic regression, random forest, gradient boosting, XGBoost, CatBoost, LightGBM. The prediction for a match is a weighted vote of all six, with weights set by hand (XGBoost and CatBoost 3, random forest, gradient boosting and LightGBM 2, logistic regression 1). The notebook also picks a best single model by cross-validation score.
 
 ![Model comparison]({{ '/images/ipl-model-comparison.png' | relative_url }})
 *Test accuracy, AUC-ROC and 5-fold CV accuracy for each model. The dotted line is 50%.*
 
-### Results, stated plainly
+## Results, stated plainly
 
 <figure class="chart">
 <div class="chart-box"><canvas data-chart="ipl-accuracy" role="img" aria-label="Test and cross-validation accuracy by model"></canvas></div>
@@ -78,14 +75,14 @@ Cricket match outcomes are noisy and 244 test matches is a small sample, so the 
 ![Feature importance]({{ '/images/ipl-feature-importance.png' | relative_url }})
 *Random forest importances. Venue bias, head-to-head rate and strength difference lead.*
 
-### Playoff simulation
+## Playoff simulation
 
 The top four teams in the live table are taken as the playoff teams. The notebook gets a win probability for each ordered pair, then simulates Qualifier 1, the Eliminator, Qualifier 2 and the final 50,000 times with a fixed seed.
 
 ![Monte Carlo results]({{ '/images/ipl-monte-carlo.png' | relative_url }})
 *Title share and chance of reaching the final from the simulation at the time of the run.*
 
-### Dashboard
+## Dashboard
 
 The exported JSON (standings, title odds, and 45 pairwise matchup probabilities) feeds a static dashboard with standings, season analytics, venue statistics, a head-to-head view and a custom match predictor.
 
@@ -95,7 +92,7 @@ The exported JSON (standings, title odds, and 45 pairwise matchup probabilities)
 ![Custom match predictor]({{ '/images/ipl-app-predictor.png' | relative_url }})
 *The custom predictor: pick teams, venue and toss, then see the ensemble result and how each model voted.*
 
-### Limits and what I would fix
+## Limits and what I would fix
 
 - Team strength is computed from current-season statistics and then applied to every historical match when building training rows. The training features are therefore not "as of the match date". A proper version would recompute strength using only matches before each game.
 - Early-season predictions rely on very little current data.

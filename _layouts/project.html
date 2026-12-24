@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<div class="paper">
+<p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a> <span>/</span> <a href="{{ '/projects/' | relative_url }}">Projects</a> <span>/</span> {{ page.title }}</p>
+<article class="writeup">
+{{ content }}
+</article>
+<nav class="others" aria-label="Other projects">
+  <h2>Other projects</h2>
+  <ul>
+  {% for p in site.data.projects %}{% unless page.url contains p.slug %}
+    <li><a href="{{ '/projects/' | append: p.slug | relative_url }}"><div class="fig" data-fig="{{ p.figure }}" aria-hidden="true"></div>{{ p.name }}</a></li>
+  {% endunless %}{% endfor %}
+  </ul>
+</nav>
+</div>
