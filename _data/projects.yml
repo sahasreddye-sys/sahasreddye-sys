@@ -1,24 +1,20 @@
 - slug: home-value-estimator
   name: Home value estimator
   figure: homes
-  caption: 82 of every 100 estimates land within 10% of the county's value.
   text: Estimates the assessed value of about 80,000 homes from county tax records, with an 80% range and the reasons behind each number. Checked with held-out neighborhoods and real sale prices.
   facts: R² 0.912, median error 4.4%
 - slug: ipl-match-predictor
   name: IPL match predictor
   figure: ipl
-  caption: Six models against a coin flip. Only one clearly beats it.
   text: Rebuilds standings and player stats from ball-by-ball data, trains six classifiers on past matches and simulates the playoffs 50,000 times. The write-up covers why most of the models are at chance level.
   facts: 1,241 matches, 50,000 simulations
 - slug: weather-forecast-model
   name: Weather forecast model
   figure: weather
-  caption: Tomorrow's temperature, give or take 3.3°F on average.
   text: Predicts tomorrow's mean temperature. Six models compared in a notebook, then a linear regression solved in the browser for any city.
   facts: MAE 3.29°F, R² 0.83 on held-out days
 - slug: fraud-detection
   name: Credit card fraud detection
   figure: fraud
-  caption: One fraud for about every 579 transactions. It's the red one.
   text: Fraud is 0.17% of 284,807 transactions. Covers a time-ordered split, tuned gradient boosting, a cost-based threshold, and a cross-validation result I could not yet explain.
   facts: 284,807 transactions, 492 fraud
